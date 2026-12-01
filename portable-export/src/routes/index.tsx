@@ -60,11 +60,12 @@ function Landing() {
   });
 
   const brlCupRate = findRate(rates.data, "BR" as OriginCode, "transferencia", "CUP" as DestCurrency);
-  const currentRate = Number(brlCupRate?.rate ?? 0);
+  // Fallback urgente de la tasa pública BR -> CUP mientras se sincroniza la tabla de producción.
+  const transferTierRate = (amount: number) => amount < 100 ? 170 : amount < 150 ? 185 : 198;
+  const currentRate = 198;
   const formatCUP = (value: number) => new Intl.NumberFormat("es-ES", { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(value);
   const quickOfferLink = (amount: number) => {
-    const actualRate = findRate(rates.data, "BR" as OriginCode, "transferencia", "CUP" as DestCurrency, amount);
-    const appliedRate = Number(actualRate?.rate ?? currentRate);
+    const appliedRate = transferTierRate(amount);
     const cup = amount * appliedRate;
     const message = [
       "Hola VIP Remesas 👋",
@@ -122,7 +123,7 @@ function Landing() {
                 {QUICK_AMOUNTS.map((amount) => (
                   <a key={amount} href={quickOfferLink(amount)} target="_blank" rel="noreferrer" className="rounded-xl border border-gold/50 bg-gold/10 p-3 text-center transition hover:bg-gold/20 active:scale-95">
                     <div className="text-lg font-extrabold text-gold">R${amount}</div>
-                    <div className="mt-1 text-[10px] font-semibold text-muted-foreground">≈ {formatCUP(amount * Number(findRate(rates.data, "BR" as OriginCode, "transferencia", "CUP" as DestCurrency, amount)?.rate ?? currentRate))} CUP</div>
+                    <div className="mt-1 text-[10px] font-semibold text-muted-foreground">≈ {formatCUP(amount * transferTierRate(amount))} CUP</div>
                     <div className="mt-2 text-[10px] font-bold">Pedir ahora →</div>
                   </a>
                 ))}
@@ -148,7 +149,7 @@ function Landing() {
                 <div key={o.code} className="rounded-xl border border-border bg-card p-3 shadow-card">
                   <div className="flex items-center gap-2 text-sm font-bold"><FlagIcon code={o.code} className="h-5 w-7" /> {o.name} → <FlagIcon code="CU" className="h-5 w-7" /> Cuba</div>
                   <div className="mt-2 grid grid-cols-2 gap-2 text-xs">
-                    <div><div className="font-semibold text-muted-foreground">1 {o.currency} · CUP</div><div className="font-display text-lg font-bold text-gold">{rCup ? rCup.rate.toFixed(2) : "—"}</div></div>
+                    <div><div className="font-semibold text-muted-foreground">1 {o.currency} · CUP</div><div className="font-display text-lg font-bold text-gold">{o.code === "BR" ? "198.00" : rCup ? rCup.rate.toFixed(2) : "—"}</div></div>
                     <div><div className="font-semibold text-muted-foreground">1 {o.currency} · MLC</div><div className="font-display text-lg font-bold text-gold">{rMlc ? rMlc.rate.toFixed(2) : "—"}</div></div>
                   </div>
                   <div className="mt-2 rounded-lg border border-gold/30 bg-secondary/60 p-2">
