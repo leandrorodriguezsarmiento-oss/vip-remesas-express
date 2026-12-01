@@ -28,6 +28,11 @@ export const createTransaction = createServerFn({ method: "POST" })
   .handler(async ({ data, context }) => {
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
 
+    // Transferencias desde Brasil a Cuba: mínimo absoluto de R$20.
+    if (data.origin === "BR" && data.method === "transferencia" && data.currency === "CUP" && data.amount < 20) {
+      throw new Error("El monto mínimo para transferencia a Cuba es R$20");
+    }
+
     // Cash deliveries require the recipient's street address.
     const address = data.recipient.address?.trim() || "";
     if (data.method === "efectivo" && address.length < 8) {
