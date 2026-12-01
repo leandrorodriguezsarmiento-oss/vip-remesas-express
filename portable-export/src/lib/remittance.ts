@@ -90,6 +90,19 @@ export function findRate(
     )
     .sort((a, b) => Number(a.min_amount ?? 0) - Number(b.min_amount ?? 0));
 
+  // Emergency fallback for BRL transfer-to-CUP while the production rate table is pending sync.
+  if (origin === "BR" && method === "transferencia" && dest === "CUP") {
+    const brackets: RateRow[] = [
+      { id: "fallback-br-cup-20-99", origin_country: "BR", origin_currency: "BRL", method_category: "transferencia", dest_currency: "CUP", rate: 170, time_min_minutes: 15, time_max_minutes: 30, min_amount: 20, max_amount: 99, active: true },
+      { id: "fallback-br-cup-100-149", origin_country: "BR", origin_currency: "BRL", method_category: "transferencia", dest_currency: "CUP", rate: 185, time_min_minutes: 15, time_max_minutes: 30, min_amount: 100, max_amount: 149.99, active: true },
+      { id: "fallback-br-cup-150-plus", origin_country: "BR", origin_currency: "BRL", method_category: "transferencia", dest_currency: "CUP", rate: 198, time_min_minutes: 15, time_max_minutes: 30, min_amount: 150, max_amount: null, active: true },
+    ];
+    if (amount != null && Number.isFinite(amount) && amount > 0) {
+      return brackets.find((r) => amount >= r.min_amount && (r.max_amount == null || amount <= r.max_amount));
+    }
+    return brackets[2];
+  }
+
   if (!candidates.length) return undefined;
 
   if (amount != null && Number.isFinite(amount) && amount > 0) {
