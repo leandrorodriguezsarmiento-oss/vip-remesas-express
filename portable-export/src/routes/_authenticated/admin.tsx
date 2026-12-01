@@ -464,7 +464,7 @@ function RateEditor({ row, onSave }: {
   return (
     <div className="rounded-xl border border-border bg-card p-3 space-y-2">
       <div className="flex items-center justify-between text-xs font-semibold">
-        <span>{row.origin_country} · {row.method_category} · {row.dest_currency}</span>
+        <span>{row.origin_country === "BR" && row.method_category === "transferencia" && row.dest_currency === "CUP" ? `Tasa transferencia ${Number(row.min_amount) >= 150 ? "150 en adelante" : Number(row.min_amount) === 100 ? "-150" : "-99"}` : `${row.origin_country} · ${row.method_category} · ${row.dest_currency}`}</span>
         <label className="flex items-center gap-1 text-[10px] text-muted-foreground">
           <input type="checkbox" checked={active} onChange={(e) => setActive(e.target.checked)}
             className="h-3 w-3 accent-[color:var(--gold)]" />
