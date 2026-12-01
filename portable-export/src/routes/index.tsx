@@ -63,16 +63,18 @@ function Landing() {
   const currentRate = Number(brlCupRate?.rate ?? 0);
   const formatCUP = (value: number) => new Intl.NumberFormat("es-ES", { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(value);
   const quickOfferLink = (amount: number) => {
-    const cup = amount * currentRate;
+    const actualRate = findRate(rates.data, "BR" as OriginCode, "transferencia", "CUP" as DestCurrency, amount);
+    const appliedRate = Number(actualRate?.rate ?? currentRate);
+    const cup = amount * appliedRate;
     const message = [
       "Hola VIP Remesas 👋",
       "Quiero solicitar una REMESA RÁPIDA.",
-      `💰 Envío: R$${amount}`,
-      `🇨🇺 Recibe aproximadamente: ${formatCUP(cup)} CUP`,
-      `💱 Tasa mostrada: 1 BRL = ${currentRate.toFixed(2)} CUP`,
+      "💰 Envío: R$" + amount,
+      "🇨🇺 Recibe aproximadamente: " + formatCUP(cup) + " CUP",
+      "💱 Tasa aplicada: 1 BRL = " + appliedRate.toFixed(2) + " CUP",
       "Quiero continuar con esta oferta.",
     ].join("\n");
-    return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+    return "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(message);
   };
 
   return (
@@ -120,7 +122,7 @@ function Landing() {
                 {QUICK_AMOUNTS.map((amount) => (
                   <a key={amount} href={quickOfferLink(amount)} target="_blank" rel="noreferrer" className="rounded-xl border border-gold/50 bg-gold/10 p-3 text-center transition hover:bg-gold/20 active:scale-95">
                     <div className="text-lg font-extrabold text-gold">R${amount}</div>
-                    <div className="mt-1 text-[10px] font-semibold text-muted-foreground">≈ {formatCUP(amount * currentRate)} CUP</div>
+                    <div className="mt-1 text-[10px] font-semibold text-muted-foreground">≈ {formatCUP(amount * Number(findRate(rates.data, "BR" as OriginCode, "transferencia", "CUP" as DestCurrency, amount)?.rate ?? currentRate))} CUP</div>
                     <div className="mt-2 text-[10px] font-bold">Pedir ahora →</div>
                   </a>
                 ))}
