@@ -64,16 +64,20 @@ export const createTransaction = createServerFn({ method: "POST" })
     if (rateErr) throw rateErr;
 
     const rateRows = (rateRowsRaw ?? []) as Array<any>;
-    const rateRow = rateRows
-      .filter((row) => {
-        const min = Number(row.min_amount ?? 0);
-        const max = row.max_amount == null ? null : Number(row.max_amount);
-        return data.amount >= min && (max == null || data.amount <= max);
-      })
-      .sort((a, b) => { const aMax = a.max_amount == null ? Infinity : Number(a.max_amount); const bMax = b.max_amount == null ? Infinity : Number(b.max_amount); const aMin = Number(a.min_amount ?? 0); const bMin = Number(b.min_amount ?? 0); if (aMin !== bMin) return bMin - aMin; return aMax - bMax; })[0];
+    const canonicalBRTransfer = data.origin === "BR" && data.method === "transferencia" && data.currency === "CUP";
+    const canonicalRate = canonicalBRTransfer && data.amount >= 1 ? (data.amount >= 100 ? 180 : 170) : null;
+    const rateRow = canonicalRate != null
+      ? { id: canonicalRate === 170 ? "canonical-br-cup-1-99" : "canonical-br-cup-100-plus", origin_country: "BR", origin_currency: "BRL", method_category: "transferencia", dest_currency: "CUP", rate: canonicalRate, time_min_minutes: 15, time_max_minutes: 30, min_amount: canonicalRate === 170 ? 1 : 100, max_amount: canonicalRate === 170 ? 99 : null, active: true }
+      : (canonicalBRTransfer ? [] : rateRows)
+          .filter((row) => {
+            const min = Number(row.min_amount ?? 0);
+            const max = row.max_amount == null ? null : Number(row.max_amount);
+            return data.amount >= min && (max == null || data.amount <= max);
+          })
+          .sort((a, b) => { const aMax = a.max_amount == null ? Infinity : Number(a.max_amount); const bMax = b.max_amount == null ? Infinity : Number(b.max_amount); const aMin = Number(a.min_amount ?? 0); const bMin = Number(b.min_amount ?? 0); if (aMin !== bMin) return bMin - aMin; return aMax - bMax; })[0];
 
     if (!rateRow) {
-      const minimum = rateRows.length
+      const minimum = canonicalBRTransfer ? 1 : rateRows.length
         ? Math.min(...rateRows.map((row) => Number(row.min_amount ?? 0)))
         : null;
       if (minimum != null && data.amount < minimum) {
