@@ -445,7 +445,7 @@ function RatesTab() {
   return (
     <div className="space-y-2">
       {q.data?.map((r) => (
-        <RateEditor key={r.id} row={r} onSave={(v) => upd.mutate({ id: r.id, ...v })} />
+        <RateEditor key={`${r.id}-${r.updated_at ?? r.rate}-${r.min_amount}-${r.max_amount ?? "open"}`} row={r} onSave={(v) => upd.mutate({ id: r.id, ...v })} />
       ))}
     </div>
   );
