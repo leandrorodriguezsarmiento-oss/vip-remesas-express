@@ -149,7 +149,7 @@ function Landing() {
                 <div key={o.code} className="rounded-xl border border-border bg-card p-3 shadow-card">
                   <div className="flex items-center gap-2 text-sm font-bold"><FlagIcon code={o.code} className="h-5 w-7" /> {o.name} → <FlagIcon code="CU" className="h-5 w-7" /> Cuba</div>
                   <div className="mt-2 grid grid-cols-2 gap-2 text-xs">
-                    <div><div className="font-semibold text-muted-foreground">1 {o.currency} · CUP</div><div className="font-display text-lg font-bold text-gold">{o.code === "BR" ? "186.00" : rCup ? rCup.rate.toFixed(2) : "—"}</div></div>
+                    <div><div className="font-semibold text-muted-foreground">1 {o.currency} · CUP</div><div className="font-display text-lg font-bold text-gold">{rCup ? rCup.rate.toFixed(2) : "—"}</div></div>
                     <div><div className="font-semibold text-muted-foreground">1 {o.currency} · MLC</div><div className="font-display text-lg font-bold text-gold">{rMlc ? rMlc.rate.toFixed(2) : "—"}</div></div>
                   </div>
                   <div className="mt-2 rounded-lg border border-gold/30 bg-secondary/60 p-2">
