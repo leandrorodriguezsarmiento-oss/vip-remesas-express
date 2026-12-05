@@ -103,8 +103,8 @@ export function findRate(
   }
   if (origin === "BR" && method === "transferencia" && dest === "CUP") {
     const fallback: RateRow[] = [
-      { id: "fallback-br-cup-20-99", origin_country: "BR", origin_currency: "BRL", method_category: "transferencia", dest_currency: "CUP", rate: 175, time_min_minutes: 15, time_max_minutes: 30, min_amount: 20, max_amount: 99, active: true },
-      { id: "fallback-br-cup-100-plus", origin_country: "BR", origin_currency: "BRL", method_category: "transferencia", dest_currency: "CUP", rate: 186, time_min_minutes: 15, time_max_minutes: 30, min_amount: 100, max_amount: null, active: true },
+      { id: "fallback-br-cup-20-99", origin_country: "BR", origin_currency: "BRL", method_category: "transferencia", dest_currency: "CUP", rate: 170, time_min_minutes: 15, time_max_minutes: 30, min_amount: 1, max_amount: 99, active: true },
+      { id: "fallback-br-cup-100-plus", origin_country: "BR", origin_currency: "BRL", method_category: "transferencia", dest_currency: "CUP", rate: 180, time_min_minutes: 15, time_max_minutes: 30, min_amount: 100, max_amount: null, active: true },
     ];
     if (amount != null && Number.isFinite(amount) && amount > 0) return fallback.find((r) => amount >= r.min_amount && (r.max_amount == null || amount <= r.max_amount));
     return fallback[1];
