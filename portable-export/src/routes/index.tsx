@@ -14,8 +14,9 @@ import featTasa from "@/assets/feat-tasa.jpg";
 export const Route = createFileRoute("/")({
   ssr: false,
   beforeLoad: async () => {
-    const { data } = await supabase.auth.getSession();
-    if (data.session) throw redirect({ to: "/dashboard" });
+    // Validate persisted auth before redirecting; stale tokens can loop and blank the UI.
+    const { data, error } = await supabase.auth.getUser();
+    if (!error && data.user) throw redirect({ to: "/dashboard" });
   },
   component: Landing,
   head: () => ({
