@@ -70,7 +70,7 @@ export const createTransaction = createServerFn({ method: "POST" })
         const max = row.max_amount == null ? null : Number(row.max_amount);
         return data.amount >= min && (max == null || data.amount <= max);
       })
-      .sort((a, b) => { const aMax = a.max_amount == null ? Infinity : Number(a.max_amount); const bMax = b.max_amount == null ? Infinity : Number(b.max_amount); if (aMax !== bMax) return aMax - bMax; return Number(b.min_amount ?? 0) - Number(a.min_amount ?? 0); })[0];
+      .sort((a, b) => { const aMax = a.max_amount == null ? Infinity : Number(a.max_amount); const bMax = b.max_amount == null ? Infinity : Number(b.max_amount); const aMin = Number(a.min_amount ?? 0); const bMin = Number(b.min_amount ?? 0); if (aMin !== bMin) return bMin - aMin; return aMax - bMax; })[0];
 
     if (!rateRow) {
       const minimum = rateRows.length
