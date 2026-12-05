@@ -100,7 +100,7 @@ export function findRate(
           const max = r.max_amount == null ? null : Number(r.max_amount);
           return amount >= min && (max == null || amount <= max);
         })
-        .sort((a, b) => Number(b.min_amount ?? 0) - Number(a.min_amount ?? 0))[0];
+        .sort((a, b) => { const aMax = a.max_amount == null ? Infinity : Number(a.max_amount); const bMax = b.max_amount == null ? Infinity : Number(b.max_amount); if (aMax !== bMax) return aMax - bMax; return Number(b.min_amount ?? 0) - Number(a.min_amount ?? 0); })[0];
     }
     return [...candidates].sort((a, b) => Number(b.rate) - Number(a.rate))[0];
   }
