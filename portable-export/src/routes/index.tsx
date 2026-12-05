@@ -60,9 +60,9 @@ function Landing() {
   });
 
   const brlCupRate = findRate(rates.data, "BR" as OriginCode, "transferencia", "CUP" as DestCurrency);
-  // Fallback urgente de la tasa pública BR -> CUP mientras se sincroniza la tabla de producción.
-  const transferTierRate = (amount: number) => amount < 100 ? 175 : 186;
-  const currentRate = 186;
+  const transferTierRate = (amount: number) =>
+    findRate(rates.data, "BR" as OriginCode, "transferencia", "CUP" as DestCurrency, amount)?.rate ?? 0;
+  const currentRate = brlCupRate?.rate ?? 0;
   const formatCUP = (value: number) => new Intl.NumberFormat("es-ES", { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(value);
   const quickOfferLink = (amount: number) => {
     const appliedRate = transferTierRate(amount);
