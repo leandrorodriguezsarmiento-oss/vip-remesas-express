@@ -98,7 +98,7 @@ export function findRate(
         .filter((r) => {
           const min = Number(r.min_amount ?? 0);
           const max = r.max_amount == null ? null : Number(r.max_amount);
-          return amount >= min && (max == null || amount <= max);
+          return amount >= min - 0.01 && (max == null || amount <= max + 0.01);
         })
         .sort((a, b) => { const aMax = a.max_amount == null ? Infinity : Number(a.max_amount); const bMax = b.max_amount == null ? Infinity : Number(b.max_amount); const aMin = Number(a.min_amount ?? 0); const bMin = Number(b.min_amount ?? 0); if (aMin !== bMin) return bMin - aMin; return aMax - bMax; })[0];
     }
