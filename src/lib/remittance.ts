@@ -80,13 +80,6 @@ export function findRate(
   dest: DestCurrency,
   amount?: number,
 ): RateRow | undefined {
-  // Tarifa BRL→CUP para transferencia: tramo canónico, no depender de filas antiguas/solapadas en Supabase.
-  if (origin === "BR" && method === "transferencia" && dest === "CUP") {
-    const selectedRate = amount == null ? 180 : amount >= 100 ? 180 : amount >= 1 ? 170 : null;
-    if (selectedRate == null) return undefined;
-    return { id: selectedRate === 170 ? "canonical-br-cup-1-99" : "canonical-br-cup-100-plus", origin_country: "BR", origin_currency: "BRL", method_category: "transferencia", dest_currency: "CUP", rate: selectedRate, time_min_minutes: 15, time_max_minutes: 30, min_amount: selectedRate === 170 ? 1 : 100, max_amount: selectedRate === 170 ? 99 : null, active: true };
-  }
-
   const candidates = (rates ?? [])
     .filter(
       (r) =>
@@ -114,7 +107,7 @@ export function findRate(
   if (origin === "BR" && method === "transferencia" && dest === "CUP") {
     const fallback: RateRow[] = [
       { id: "fallback-br-cup-20-99", origin_country: "BR", origin_currency: "BRL", method_category: "transferencia", dest_currency: "CUP", rate: 170, time_min_minutes: 15, time_max_minutes: 30, min_amount: 1, max_amount: 99, active: true },
-      { id: "fallback-br-cup-100-plus", origin_country: "BR", origin_currency: "BRL", method_category: "transferencia", dest_currency: "CUP", rate: 180, time_min_minutes: 15, time_max_minutes: 30, min_amount: 100, max_amount: null, active: true },
+      { id: "fallback-br-cup-100-plus", origin_country: "BR", origin_currency: "BRL", method_category: "transferencia", dest_currency: "CUP", rate: 185, time_min_minutes: 15, time_max_minutes: 30, min_amount: 100, max_amount: null, active: true },
     ];
     if (amount != null && Number.isFinite(amount) && amount > 0) {
       return fallback.find((r) => amount >= r.min_amount && (r.max_amount == null || amount <= r.max_amount));
