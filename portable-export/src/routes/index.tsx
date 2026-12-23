@@ -105,11 +105,11 @@ function Landing() {
           href="https://whatsapp.com/channel/0029Vb9wVGfBqbr6mDtQMC1z"
           target="_blank"
           rel="noopener noreferrer"
-          aria-label="Unirse al grupo oficial de WhatsApp de VIP Remesas"
+          aria-label="Abrir el canal oficial de WhatsApp de VIP Remesas"
           className="mt-4 flex w-full items-center justify-center gap-3 rounded-2xl bg-gradient-emerald px-5 py-4 text-center text-sm font-extrabold text-white shadow-glow transition-transform hover:scale-[1.01] active:scale-[0.98]"
         >
           <MessageCircle className="h-6 w-6 shrink-0" aria-hidden="true" />
-          <span>Únete a nuestro grupo de WhatsApp</span>
+          <span>Únete a nuestro canal de WhatsApp</span>
         </a>
 
         <section className="mt-8 rounded-2xl border border-gold/40 bg-card/70 p-4 shadow-card">
