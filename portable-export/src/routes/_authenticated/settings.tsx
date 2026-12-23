@@ -28,7 +28,7 @@ import {
 import { toast } from "sonner";
 
 const WHATSAPP_GROUP_URL =
-  "https://chat.whatsapp.com/IJPFYGrhrc4JAddkp1ohnI?s=cl&p=a&ilr=0&amv=3";
+  "https://whatsapp.com/channel/0029Vb9wVGfBqbr6mDtQMC1z";
 
 export const Route = createFileRoute("/_authenticated/settings")({
   component: Settings,
