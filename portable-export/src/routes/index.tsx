@@ -84,7 +84,10 @@ function Landing() {
       <header className="mx-auto flex max-w-md items-center justify-between px-5 pt-6">
         <div className="flex items-center gap-2">
           <BrandMark />
-          <span className="font-display text-lg font-bold tracking-wide">VIP Remesas</span>
+          <span className="flex flex-col leading-tight">
+            <span className="font-display text-lg font-bold tracking-wide">VIP Remesas</span>
+            <span className="text-[9px] font-bold uppercase tracking-[0.2em] text-muted-foreground">by VIPLRS</span>
+          </span>
         </div>
         <Link to="/auth" search={{ next: undefined }} className="text-sm font-bold text-gold hover:opacity-80">Entrar</Link>
       </header>
