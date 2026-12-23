@@ -50,7 +50,14 @@ export const createTransaction = createServerFn({ method: "POST" })
     if (rateErr) throw rateErr;
 
     const rateRows = (rateRowsRaw ?? []) as RateRow[];
-    const rateRow = findRate(rateRows, data.origin, data.method, data.currency, data.amount);
+    // Resolve exact amount brackets before findRate so adjacent tiers do not overlap
+    // at the 0.01 tolerance used by the public quote helper.
+    const matchingRateRows = rateRows.filter((row) => {
+      const min = Number(row.min_amount ?? 0);
+      const max = row.max_amount == null ? null : Number(row.max_amount);
+      return data.amount >= min && (max == null || data.amount <= max);
+    });
+    const rateRow = findRate(matchingRateRows, data.origin, data.method, data.currency, data.amount);
 
     if (!rateRow) {
       const minimum = rateRows.length
