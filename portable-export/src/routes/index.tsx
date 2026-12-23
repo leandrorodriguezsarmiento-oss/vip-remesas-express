@@ -99,7 +99,7 @@ function Landing() {
         <div className="mt-6"><BannerCarousel /></div>
 
         <a
-          href="https://chat.whatsapp.com/IJPFYGrhrc4JAddkp1ohnI?s=cl&p=a&ilr=0&amv=3"
+          href="https://whatsapp.com/channel/0029Vb9wVGfBqbr6mDtQMC1z"
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Unirse al grupo oficial de WhatsApp de VIP Remesas"
