@@ -61,7 +61,7 @@ function Dashboard() {
       <div className="animate-rise"><p className="text-sm font-bold text-muted-foreground">Hola,</p><h1 className="font-display text-2xl font-extrabold">{firstName} 👋</h1></div>
       <BannerHero><p className="text-xs font-extrabold uppercase tracking-wider text-white/90">Envía a Cuba</p><p className="mt-1 font-display text-3xl font-extrabold text-white drop-shadow">Desde 20 en 15 min</p><p className="mt-1 text-xs font-bold text-white/90">Brasil · México · Europa · EE.UU. → Cuba</p></BannerHero>
       <a
-        href="https://chat.whatsapp.com/IJPFYGrhrc4JAddkp1ohnI?s=cl&p=a&ilr=0&amv=3"
+        href="https://whatsapp.com/channel/0029Vb9wVGfBqbr6mDtQMC1z"
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Unirse al grupo oficial de WhatsApp de VIP Remesas"
