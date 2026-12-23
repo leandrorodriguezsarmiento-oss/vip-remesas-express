@@ -1,6 +1,6 @@
 {
-  "name": "VIPLRS — Servicios digitales",
-  "short_name": "VIPLRS",
+  "name": "VIP Remesas — by VIPLRS",
+  "short_name": "VIP Remesas",
   "description": "Envía dinero desde Brasil a Cuba, Venezuela, Colombia y México. Rápido, seguro y con la mejor tasa.",
   "id": "/",
   "start_url": "/",
@@ -18,7 +18,7 @@
     { "src": "/icon-maskable-512-v8.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ],
   "screenshots": [
-    { "src": "/splash-1080x1920.png", "sizes": "1080x1920", "type": "image/png", "form_factor": "narrow", "label": "Pantalla de inicio VIPLRS" },
+    { "src": "/splash-1080x1920.png", "sizes": "1080x1920", "type": "image/png", "form_factor": "narrow", "label": "Pantalla de inicio VIP Remesas" },
     { "src": "/splash-768x1024.png", "sizes": "768x1024", "type": "image/png", "form_factor": "wide", "label": "Pantalla de inicio VIP Remesas" }
   ]
 }
