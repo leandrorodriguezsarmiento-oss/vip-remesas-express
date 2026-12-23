@@ -14,3 +14,5 @@
 - [x] Identificar el origen exacto del error de clave administrativa en producción.
 - [x] Hacer que el despliegue configure y valide el Secret administrativo del Worker.
 - [ ] Unificar todos los clientes de producción con el proyecto nuevo y validar el build final.
+- [ ] VIPLRS: crear la copia independiente "VIPLRS — Desarrollo Corporativo" (la crea el usuario) y confirmar que no escribe en producción.
+- [ ] VIPLRS: presentar el plan de transformación en la copia y esperar aprobación antes de modificar.
