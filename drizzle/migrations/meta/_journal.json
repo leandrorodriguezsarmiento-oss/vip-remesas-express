@@ -1,0 +1,20 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1797998794129,
+      "tag": "0000_sync_preview_schema_with_app_code",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797998826457,
+      "tag": "0001_add_delivery_location_columns",
+      "breakpoints": true
+    }
+  ]
+}
