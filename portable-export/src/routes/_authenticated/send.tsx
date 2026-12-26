@@ -287,8 +287,8 @@ function SendFlow() {
             </div>
           )}
           {origin !== "BR" && tracking && <button onClick={() => openWhatsApp(tracking)} className="flex w-full items-center justify-center gap-2 rounded-xl border border-primary bg-primary px-4 py-3.5 text-sm font-semibold text-primary-foreground"><Sparkles className="h-4 w-4" /> Enviar datos por WhatsApp</button>}
-          {origin !== "BR" && <button onClick={confirmPaid} disabled={loading} className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-gold px-4 py-3.5 text-sm font-semibold text-primary-foreground shadow-gold disabled:opacity-70">{loading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Check className="h-4 w-4" />}Ya pagué, avisar</button>}
-          {origin === "BR" && <div className="rounded-xl border border-gold/30 bg-card p-4 text-center text-xs text-muted-foreground"><Check className="mx-auto mb-2 h-5 w-5 text-gold" />Después de pagar, pulsa “Ya pagué” y confirma por WhatsApp para que verifiquemos manualmente el pago.</div>}
+          <button onClick={confirmPaid} disabled={loading} className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-gold px-4 py-3.5 text-sm font-semibold text-primary-foreground shadow-gold disabled:opacity-70">{loading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Check className="h-4 w-4" />}Ya pagué, avisar</button>
+          {origin === "BR" && <div className="rounded-xl border border-gold/30 bg-card p-4 text-center text-xs text-muted-foreground"><Check className="mx-auto mb-2 h-5 w-5 text-gold" />Después de pagar, pulsa “Ya pagué” para avisarnos. Verificaremos manualmente el pago antes de procesar la remesa.</div>}
         </div>
       )}
 
