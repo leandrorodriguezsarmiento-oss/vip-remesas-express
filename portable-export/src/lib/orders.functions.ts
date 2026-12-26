@@ -50,14 +50,22 @@ export const createTransaction = createServerFn({ method: "POST" })
     if (rateErr) throw rateErr;
 
     const rateRows = (rateRowsRaw ?? []) as RateRow[];
-    // Resolve exact amount brackets before findRate so adjacent tiers do not overlap
-    // at the 0.01 tolerance used by the public quote helper.
-    const matchingRateRows = rateRows.filter((row) => {
-      const min = Number(row.min_amount ?? 0);
-      const max = row.max_amount == null ? null : Number(row.max_amount);
-      return data.amount >= min && (max == null || data.amount <= max);
-    });
-    const rateRow = findRate(matchingRateRows, data.origin, data.method, data.currency, data.amount);
+    // Admin/Supabase es la única fuente de tasas: seleccionar el tramo activo
+    // que contiene el importe, sin fallbacks ni tasas codificadas.
+    const rateRow = rateRows
+      .filter((row) => {
+        const min = Number(row.min_amount ?? 0);
+        const max = row.max_amount == null ? null : Number(row.max_amount);
+        return data.amount >= min && (max == null || data.amount <= max);
+      })
+      .sort((a, b) => {
+        const aMin = Number(a.min_amount ?? 0);
+        const bMin = Number(b.min_amount ?? 0);
+        if (aMin !== bMin) return bMin - aMin;
+        const aMax = a.max_amount == null ? Infinity : Number(a.max_amount);
+        const bMax = b.max_amount == null ? Infinity : Number(b.max_amount);
+        return aMax - bMax;
+      })[0];
 
     if (!rateRow) {
       const minimum = rateRows.length
