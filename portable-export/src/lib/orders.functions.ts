@@ -1,7 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
-import { findRate, generatePixCode, generateTrackingId, type RateRow } from "@/lib/remittance";
+import { generatePixCode, generateTrackingId, type RateRow } from "@/lib/remittance";
 
 const ORIGIN_CURRENCY: Record<string, string> = { BR: "BRL", MX: "MXN", EU: "EUR", US: "USD" };
 const PAYMENT_METHOD: Record<string, string> = { BR: "pix", MX: "transferencia", US: "zelle", EU: "sepa" };
